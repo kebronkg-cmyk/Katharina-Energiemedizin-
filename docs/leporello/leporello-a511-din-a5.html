@@ -254,6 +254,15 @@
   .veil--top-dark { background: linear-gradient(to bottom, rgba(28,23,34,0) 0mm, rgba(28,23,34,0) 36mm, rgba(28,23,34,.6) 46mm, rgba(28,23,34,.97) 56mm, #1C1722 60mm); }
   .sky h2 { text-shadow: 0 0 2.5mm rgba(255,250,240,1), 0 0 5mm rgba(255,250,240,.9), 0 0 9mm rgba(255,250,240,.7); }
   .darkp h2 { text-shadow: 0 0 2.5mm rgba(20,16,26,1), 0 0 5mm rgba(20,16,26,.9), 0 0 9mm rgba(20,16,26,.7); }
+  /* Himmel deutlich sichtbar bis unter die Überschrift, Fließtext auf deckendem Grund */
+  .sky .bg.top-sky { height: 110mm; -webkit-mask-image: none; mask-image: none; }
+  .veil--top { background: linear-gradient(to bottom, rgba(251,246,236,0) 0mm, rgba(251,246,236,0) 44mm, rgba(251,246,236,.7) 52mm, rgba(251,246,236,.98) 57mm, #FBF6EC 60mm); }
+  .heal .veil--top { background: linear-gradient(to bottom, rgba(251,246,236,0) 0mm, rgba(251,246,236,0) 50mm, rgba(251,246,236,.7) 62mm, rgba(251,246,236,.98) 72mm, #FBF6EC 76mm); }
+  .me .veil--top { background: linear-gradient(to bottom, rgba(251,246,236,0) 0mm, rgba(251,246,236,0) 20mm, rgba(251,246,236,.8) 26mm, #FBF6EC 30mm); }
+  .veil--top-dark { background: linear-gradient(to bottom, rgba(28,23,34,0) 0mm, rgba(28,23,34,0) 44mm, rgba(28,23,34,.75) 52mm, rgba(28,23,34,.98) 57mm, #1C1722 60mm); }
+  .sky h2 { color: #2A1A10; text-shadow: 0 0 1.5mm #FFFAF0, 0 0 3mm #FFFAF0, 0 0 6mm rgba(255,250,240,.95), 0 0 11mm rgba(255,250,240,.8); }
+  .darkp h2 { color: #FFF8EC; text-shadow: 0 0 1.5mm #14101A, 0 0 3mm #14101A, 0 0 6mm rgba(20,16,26,.95), 0 0 11mm rgba(20,16,26,.8); }
+  .sky .safe > .orn, .sky h2 + * { position: relative; }
 </style>
 </head>
 <body>
