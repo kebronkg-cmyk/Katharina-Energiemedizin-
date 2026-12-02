@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Leporello A5 · 12 pt · Weg der vier Winde</title>
+<!--
+  Leporello, 8 Seiten, Zickzackfalz, DIN A5 hoch (148 × 210 mm je Feld).
+  Datenformat mit 2 mm Beschnitt: 596 × 214 mm.
+  Nach Katharinas Vorgaben: Fließtext 12 pt, Überschriften 20 pt, Zeilenabstand 138 %,
+  klare Schrift (Jost), starker Kontrast. PDF: node docs/leporello/build.js leporello-a512-din-a5
+-->
+<style>
+  @font-face { font-family: "Bodoni Moda"; src: url("../../fonts/bodoni-moda-latin-500-normal.woff2"); font-weight: 500; }
+  @font-face { font-family: "Bodoni Moda"; src: url("../../fonts/bodoni-moda-latin-500-italic.woff2"); font-weight: 500; font-style: italic; }
+  @font-face { font-family: "Jost"; src: url("../../fonts/jost-latin-400-normal.woff2"); font-weight: 400; }
+  @font-face { font-family: "Jost"; src: url("../../fonts/jost-latin-500-normal.woff2"); font-weight: 500; }
+
+  @page { size: 596mm 214mm; margin: 0; }
+  :root { --ink: #15100C; --earth: #2A1A10; --gold: #A9823F; --gold-deep: #654413; --gold-light: #F0DCAE; --cream: #FBF6EC; --night: #17131D; --light: #FFF9EF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Jost", sans-serif; font-weight: 400; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sheet { position: relative; width: 596mm; height: 214mm; overflow: hidden; page-break-after: always; background: var(--cream); }
+  .sheet:last-child { page-break-after: auto; }
+  .panel { position: absolute; top: 0; height: 214mm; width: 148mm; overflow: hidden; }
+  .p1 { left: 0; width: 150mm; } .p2 { left: 150mm; } .p3 { left: 298mm; } .p4 { left: 446mm; width: 150mm; }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .safe { position: absolute; top: 12mm; bottom: 10mm; left: 10mm; right: 10mm; display: flex; flex-direction: column; }
+  .p1 .safe { left: 12mm; } .p4 .safe { right: 12mm; }
+
+  /* Grundschrift: 12 pt, Zeilenabstand 138 % */
+  p, li { font-size: 12pt; line-height: 1.38; }
+  .safe > p + p { margin-top: 1.6mm; }
+  h1, h2, h3, .serif { font-family: "Bodoni Moda", serif; font-weight: 500; }
+  h2 { font-size: 20pt; line-height: 1.15; color: var(--earth); text-align: center; }
+  h2 em, h1 em { font-style: italic; color: var(--gold-deep); }
+  h3 { font-size: 14pt; line-height: 1.25; color: var(--earth); }
+  em { font-style: italic; }
+  .rule { width: 32mm; height: 4.4mm; margin: 1.4mm auto 3mm; background: url("../../img/ornament.svg") center / contain no-repeat; flex: none; }
+
+  /* Himmel oben hinter der Überschrift, Text auf deckendem Grund */
+  .sky .bg.full-sky { display: none; }
+  .sky .bg.top-sky { height: 70mm; }
+  .veil--top { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(251,246,236,0) 0mm, rgba(251,246,236,0) 26mm, rgba(251,246,236,.8) 34mm, #FBF6EC 40mm); }
+  .veil--top-dark { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(23,19,29,0) 0mm, rgba(23,19,29,0) 26mm, rgba(23,19,29,.85) 34mm, #17131D 40mm); }
+  .sky h2 { text-shadow: 0 0 1.5mm #FFFAF0, 0 0 3mm #FFFAF0, 0 0 6mm rgba(255,250,240,.95), 0 0 11mm rgba(255,250,240,.8); }
+  .darkp h2 { color: #FFFFFF; text-shadow: 0 0 1.5mm #120F17, 0 0 3mm #120F17, 0 0 6mm rgba(18,15,23,.95), 0 0 11mm rgba(18,15,23,.8); }
+
+  /* 1 · Titel */
+  .cover .veil { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(251,246,236,.35) 0%, rgba(251,246,236,.8) 12%, rgba(251,246,236,.9) 38%, rgba(251,246,236,.5) 52%, rgba(251,246,236,0) 66%); }
+  .cover .safe { align-items: center; text-align: center; top: 20mm; bottom: 0; }
+  .cover .mark { width: 22mm; margin-bottom: 2.6mm; }
+  .cover .word { width: 104mm; margin-bottom: 3.4mm; }
+  .cover .label { font-size: 10pt; font-weight: 500; letter-spacing: .14em; line-height: 1.5; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 5mm; }
+  .cover h1 { font-size: 27pt; line-height: 1.12; color: var(--earth); margin-bottom: 3.6mm; }
+  .cover .lede { font-family: "Bodoni Moda", serif; font-weight: 500; font-style: italic; font-size: 15pt; line-height: 1.35; color: var(--gold-deep); margin: 0 2mm 2.6mm; }
+  .cover .lede2 { font-size: 13pt; color: var(--ink); margin: 0 3mm; }
+  .cover .photo { flex: 1; min-height: 0; width: calc(100% + 24mm); margin: 0 -12mm; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; }
+  .cover .photo img { height: 100%; width: auto; object-fit: contain; object-position: 50% 100%; }
+
+  /* 2 · Alles ist Energie */
+  .energy-p .art-top { position: absolute; top: 0; left: 0; width: 100%; height: 44%; object-fit: cover; object-position: 50% 30%; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+  .energy-p .credit { position: absolute; top: 34%; right: 10mm; font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; color: #fff; text-shadow: 0 0 1.5mm rgba(0,0,0,.9); }
+  .energy-p .safe { justify-content: flex-end; text-align: center; bottom: 11mm; }
+  .energy-p .form { font-size: 14pt; color: var(--earth); margin-bottom: 2.6mm; }
+  .energy-p .list { font-size: 14pt; line-height: 1.45; color: var(--earth); margin-bottom: 2.4mm; }
+  .energy-p .all { font-size: 15pt; color: var(--gold-deep); margin-bottom: 3.4mm; }
+  .energy-p .e-text { margin: 0 2mm 3.4mm; }
+  .energy-p .e-close { font-size: 14pt; line-height: 1.38; color: var(--earth); padding-top: 3.4mm; border-top: .3mm solid rgba(169,130,63,.7); }
+  .energy-p .e-close em { color: var(--gold-deep); }
+
+  /* 3 · Vielleicht erkennst du dich */
+  .recog .safe { top: 16mm; }
+  .recog .wishes { list-style: none; margin: 2.4mm 0; }
+  .recog .wishes li { position: relative; padding-left: 5mm; margin-bottom: .8mm; }
+  .recog .wishes li::before { content: "✦"; position: absolute; left: 0; top: .6mm; font-size: 8pt; color: var(--gold); }
+  .recog .r-close { font-size: 12.5pt; text-align: center; color: var(--earth); margin: 0 1mm 2.6mm; }
+  .recog .here { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 17pt; text-align: center; color: var(--earth); margin-bottom: 1.6mm; }
+  .recog .here em { color: var(--gold-deep); }
+  .recog .write { text-align: center; }
+
+  /* 4 · Die Wurzeln (dunkel): Jost Medium, fast weiß auf sehr dunklem Grund */
+  .darkp { background: var(--night); color: var(--light); }
+  .darkp p, .darkp li { font-weight: 500; color: var(--light); }
+  .darkp h3 { color: var(--gold-light); }
+  .darkp h2 em { color: var(--gold-light); }
+  .darkp .rule { filter: brightness(1.9) saturate(.7); }
+  .roots .safe { top: 16mm; }
+  .roots .intro { text-align: center; }
+  .roots .intro2, .roots .key { color: var(--gold-light); text-align: center; margin-top: 1.6mm; }
+  .roots h3 { font-family: "Jost", sans-serif; font-weight: 500; font-size: 13pt; text-align: center; margin: 2.8mm 0 1.2mm; }
+
+  /* 5 · Heilung */
+  .heal .safe { align-items: center; text-align: center; top: 18mm; }
+  .heal .rule { margin-bottom: 1.6mm; }
+  .flower-wrap { position: relative; width: 36mm; height: 36mm; margin: 2mm auto 3.4mm; display: grid; place-items: center; flex: none; }
+  .flower-wrap::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,248,228,.95), rgba(226,236,206,.5) 60%, rgba(226,236,206,0)); }
+  .flower-wrap .ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border-radius: 50%; border: .25mm solid rgba(169,130,63,.55); }
+  .flower-wrap .r1 { width: 76%; height: 76%; } .flower-wrap .r2 { width: 96%; height: 96%; border-color: rgba(169,130,63,.38); } .flower-wrap .r3 { width: 116%; height: 116%; border-color: rgba(169,130,63,.22); }
+  .flower-wrap .flower { position: relative; width: 96%; }
+  .heal .journey { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 16pt; line-height: 1.2; color: var(--earth); margin-bottom: 2.4mm; }
+  .heal .journey em { color: var(--gold-deep); }
+  .heal .bloom-key { font-family: "Bodoni Moda", serif; font-weight: 500; font-style: italic; font-size: 13pt; line-height: 1.35; color: var(--gold-deep); margin-top: 2.4mm; }
+  .heal .tempo { font-size: 10pt; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); margin: 2.4mm 0; }
+  .heal .stance { padding: 3mm 4.4mm; border-radius: 18mm 18mm 2.4mm 2.4mm / 7mm 7mm 2.4mm 2.4mm; border: .3mm solid var(--gold); background: #FFFCF5; }
+  .heal .stance p { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 12.5pt; line-height: 1.38; color: var(--earth); }
+
+  /* 6 · Über mich */
+  .me .safe { top: 11mm; bottom: 9mm; }
+  .me .veil--top { background: linear-gradient(to bottom, rgba(251,246,236,0) 0mm, rgba(251,246,236,0) 14mm, rgba(251,246,236,.85) 20mm, #FBF6EC 25mm); }
+  .me .rule { margin: 1mm auto 2mm; }
+  .me .safe > p + p { margin-top: 1.2mm; }
+  .me .me-sea { display: grid; grid-template-columns: 30mm 1fr; align-items: center; gap: 3.4mm; margin: 1.8mm 0; }
+  .me .me-sea img { display: block; width: 30mm; height: 30mm; border-radius: 50%; object-fit: cover; object-position: 50% 24%; border: .3mm solid rgba(169,130,63,.6); }
+  .me .me-key { font-family: "Bodoni Moda", serif; font-weight: 500; font-style: italic; font-size: 13pt; line-height: 1.32; color: var(--gold-deep); }
+  .me .ki { margin-top: 2mm; padding: 2mm 3.6mm; border-radius: 2.4mm; border: .3mm solid var(--gold); background: #FFFCF5; }
+  .me .ki h3 { margin-bottom: .8mm; }
+  .me .ki h3 em { color: var(--gold-deep); }
+
+  /* 7 · Natur */
+  .nature-p .art-top { position: absolute; top: 0; left: 0; width: 100%; height: 47%; object-fit: cover; object-position: 50% 46%; -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); mask-image: linear-gradient(to bottom, #000 62%, transparent 100%); }
+  .nature-p .safe { justify-content: flex-end; text-align: center; bottom: 11mm; }
+  .nature-p .label { font-size: 10pt; font-weight: 500; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-deep); margin-bottom: 1.4mm; }
+  .nature-p .lead { font-style: italic; font-size: 14pt; line-height: 1.35; color: var(--gold-deep); margin-bottom: 2.6mm; }
+
+  /* 8 · Preise und Kontakt */
+  .offer .veil { position: absolute; inset: 0; background: rgba(251,246,236,.9); }
+  .offer .safe { top: 9mm; bottom: 8mm; }
+  .offer .rule { margin: 1mm auto 2.2mm; }
+  .offer .cards { display: grid; gap: 1.6mm; }
+  .offer .c { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 1.8mm 4mm; border: .3mm solid rgba(169,130,63,.85); border-radius: 2mm; background: #FFFCF5; }
+  .offer .c.dark { background: var(--earth); border-color: var(--earth); }
+  .offer .c strong { display: block; font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 14pt; line-height: 1.2; color: var(--earth); }
+  .offer .c small { font-size: 10.5pt; font-weight: 500; color: var(--gold-deep); }
+  .offer .c b { display: block; font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 18pt; line-height: 1; text-align: right; color: var(--earth); }
+  .offer .c em.save { display: block; font-style: normal; font-size: 9pt; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-deep); text-align: right; margin-top: .8mm; }
+  .offer .c.dark strong, .offer .c.dark b { color: #fff; }
+  .offer .c.dark small, .offer .c.dark em.save { color: var(--gold-light); }
+  .offer .c .extra { grid-column: 1 / -1; margin-top: 1.2mm; padding-top: 1.2mm; border-top: .25mm solid rgba(169,130,63,.45); }
+  .offer .c .extra b { display: inline; font-family: "Jost", sans-serif; font-weight: 500; font-size: inherit; color: var(--earth); text-align: left; }
+  .offer .info { margin-top: 2.2mm; }
+  .offer .info p { margin-bottom: 1.4mm; }
+  .offer .info b { font-weight: 500; color: var(--earth); }
+  .offer .vat { font-size: 10pt !important; color: #3A2F26; }
+  .offer .next { margin-top: .6mm; padding: 1.8mm 4mm; text-align: center; border: .3mm solid var(--gold); border-radius: 16mm 16mm 2.4mm 2.4mm / 6mm 6mm 2.4mm 2.4mm; background: #FFFCF5; }
+  .offer .next .q { font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 15pt; color: var(--earth); }
+  .offer .next .q em { color: var(--gold-deep); }
+  .offer .next .call { font-size: 10pt; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-deep); margin: .6mm 0; }
+  .contact { display: flex; gap: 3.4mm; align-items: center; margin-top: 2.4mm; }
+  .contact img { width: 20mm; height: 20mm; flex: none; }
+  .contact p { line-height: 1.32; color: var(--ink); }
+  .contact .lbl { display: block; font-size: 9pt; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-deep); }
+  .contact b { display: block; font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 14pt; color: var(--earth); }
+  /* Feinabstimmung: freien Platz für mehr Himmel nutzen, knappe Seiten verdichten */
+  .sky .bg.top-sky { height: 82mm; }
+  .recog .safe { top: 30mm; } .recog .safe > p + p { margin-top: 2.2mm; } .recog .wishes { margin: 3.4mm 0; } .recog .wishes li { margin-bottom: 1.4mm; }
+  .recog .veil--top { background: linear-gradient(to bottom, rgba(251,246,236,0) 0mm, rgba(251,246,236,0) 40mm, rgba(251,246,236,.8) 48mm, #FBF6EC 54mm); }
+  .roots .safe { top: 32mm; } .roots .safe > p + p { margin-top: 2.2mm; } .roots h3 { margin: 4mm 0 1.6mm; } .roots .intro2, .roots .key { margin-top: 2.4mm; }
+  .roots .veil--top-dark { background: linear-gradient(to bottom, rgba(23,19,29,0) 0mm, rgba(23,19,29,0) 38mm, rgba(23,19,29,.85) 45mm, #17131D 50mm); }
+  .heal .safe { top: 26mm; } .heal .flower-wrap { width: 42mm; height: 42mm; margin: 2.4mm auto 4mm; } .heal .safe > p + p { margin-top: 2mm; }
+  .heal .veil--top { background: linear-gradient(to bottom, rgba(251,246,236,0) 0mm, rgba(251,246,236,0) 50mm, rgba(251,246,236,.75) 62mm, #FBF6EC 72mm); }
+  .me p { line-height: 1.32; }
+  .me .me-sea { grid-template-columns: 24mm 1fr; margin: 1.4mm 0; } .me .me-sea img { width: 24mm; height: 24mm; }
+  .offer .safe { top: 8mm; bottom: 7mm; }
+  .offer .info p, .offer .c .extra { line-height: 1.32; }
+  .offer .contact img { width: 18mm; height: 18mm; } .offer .contact { margin-top: 1.8mm; }
+  .offer .c { padding: 1.5mm 4mm; } .offer .info { margin-top: 1.8mm; } .offer .info p { margin-bottom: 1mm; }
+  .recog .safe { top: 25mm; }
+  .recog .veil--top { background: linear-gradient(to bottom, rgba(251,246,236,0) 0mm, rgba(251,246,236,0) 36mm, rgba(251,246,236,.8) 44mm, #FBF6EC 50mm); }
+  /* Kleine Beschriftungen größer, damit nichts mühsam zu lesen ist */
+  .offer .c small { font-size: 12pt; }
+  .offer .vat { font-size: 11pt !important; }
+  .offer .c em.save, .contact .lbl { font-size: 10.5pt; }
+  .offer .next .call, .heal .tempo, .nature-p .label { font-size: 11pt; }
+  .cover .label { font-size: 11pt; }
+  .energy-p .credit { font-size: 9pt; }
+  .offer .cards { gap: 1.1mm; } .offer .info p { margin-bottom: .7mm; } .offer .safe { top: 7.5mm; }
+  .offer .contact img { width: 22mm; height: 22mm; }
+</style>
+</head>
+<body>
+
+<!-- =============== SEITE 1: AUSSENSEITE =============== -->
+<section class="sheet">
+  <div class="panel p1 kat sky cover">
+    <img class="bg" src="../flyer/src/vorne.jpg" alt=""><div class="veil"></div>
+    <div class="safe">
+      <img class="mark" src="../flyer/src/logo-mark.webp" alt="">
+      <img class="word" src="../flyer/src/logo-schriftzug.webp" alt="Weg der vier Winde">
+      <p class="label">Energiearbeit · Körperwahrnehmung<br>Kreativer Ausdruck</p>
+      <h1 class="serif">Zwischen Verstehen und Erleben liegen oft <em>Welten.</em></h1>
+      <p class="lede">Ich begleite dich auf deinem persönlichen Weg der Veränderung mit Energie- und Körperarbeit.</p>
+      <p class="lede2">Gemeinsam schauen wir auf das, was unter der Oberfläche wirkt, und öffnen Wege zu Klarheit und neuer Lebendigkeit.</p>
+      <div class="photo"><img src="src/katharina-freigestellt.png" alt="Katharina"></div>
+    </div>
+  </div>
+
+  <div class="panel p2 kat energy-p">
+    <img class="art-top" src="src/energie-gesicht.jpg" alt="Gemälde von Katharina: ein Gesicht mit einem Licht auf der Stirn">
+    <p class="credit">Gemälde von Katharina</p>
+    <div class="safe">
+      <h2 class="serif">Alles ist <em>Energie.</em></h2>
+      <div class="rule"></div>
+      <p class="form serif">Alles, was Form annimmt, ist auch Energie.</p>
+      <p class="list serif">Mensch. Tier. Pflanze.<br>Wasser. Erde.<br>Berge. Steine.</p>
+      <p class="all serif"><em>Energie ist in allem.</em></p>
+      <p class="e-text">Energie ist nichts Fremdes. Sie zeigt sich in deiner Wahrnehmung, oft lange bevor du Worte dafür hast.</p>
+      <p class="e-close serif">Energie braucht keinen Beweis. <em>Nur deine Bereitschaft, sie wahrzunehmen.</em></p>
+    </div>
+  </div>
+
+  <div class="panel p3 kat sky recog">
+    <img class="bg full-sky" src="../flyer/src/hoch-sueden.jpg" alt=""><img class="bg top-sky" src="../flyer/src/hoch-sueden.jpg" alt="" style="object-position: 50% 58%"><div class="veil veil--top"></div>
+    <div class="safe">
+      <h2 class="serif">Vielleicht erkennst du dich <em>hier wieder.</em></h2>
+      <div class="rule"></div>
+      <p>Du hast schon vieles verstanden und darüber gesprochen – und dennoch hat sich wenig verändert?</p>
+      <p>Vielleicht spürst du, dass Worte allein nicht mehr ausreichen.</p>
+      <p>Vielleicht wiederholen sich bestimmte Muster gerade in Beziehungen und du erlebst, wie alte Gefühle und Reaktionen immer wieder auftauchen.</p>
+      <p>Vielleicht erlebst du Stress, innere Unruhe oder Erschöpfung und spürst, wie sich Belastungen auch körperlich bemerkbar machen.</p>
+      <ul class="wishes">
+        <li>Dich beschäftigt eine konkrete Lebensfrage.</li>
+        <li>Du möchtest dich selbst besser verstehen und annehmen.</li>
+        <li>Du suchst nach mehr innerer Balance und neuer Kraft.</li>
+        <li>Du möchtest dein Leben bewusst, selbstbestimmt und kreativ gestalten.</li>
+        <li>Du möchtest Veränderung nicht nur verstehen, sondern auch erfahren.</li>
+      </ul>
+      <p class="r-close serif">Du möchtest dich als Einheit von Körper, Geist, Emotionen und Energie erleben und wünschst dir eine Reinigung und Klärung deines Energiefeldes.</p>
+      <p class="here">Dann bist du hier <em>richtig.</em></p>
+      <p class="write">Was auch immer dich persönlich bewegt – dein Anliegen hat hier Raum.<br>Schreib mir gerne ganz unverbindlich, was dich beschäftigt.</p>
+    </div>
+  </div>
+
+  <div class="panel p4 kat sky roots darkp">
+    <img class="bg full-sky" src="../flyer/src/hoch-westen.jpg" alt=""><img class="bg top-sky" src="../flyer/src/hoch-westen.jpg" alt="" style="object-position: 50% 52%"><div class="veil veil--top-dark"></div>
+    <div class="safe">
+      <h2 class="serif">Die Wurzeln <em>meiner Arbeit</em></h2>
+      <div class="rule"></div>
+      <p class="intro">Meine Arbeit ist in den indigenen Heiltraditionen der Anden und des Amazonas verwurzelt. Durch Dr. Alberto Villoldo und die von ihm gegründete Four Winds Society fand dieses Wissen seinen Weg in die westliche Welt.</p>
+      <p class="intro2">Als medizinischer Anthropologe und Psychologe verband er die alte Weisheit mit Erkenntnissen der modernen Neurowissenschaft.</p>
+      <h3>Was macht die Energiearbeit in dieser Tradition besonders?</h3>
+      <p>Die indigene Medizin beruht auf einem tiefen Verständnis von Energie, Natur und der Ganzheit des Menschen.</p>
+      <p>Sie begreift den Menschen als Teil eines größeren Ganzen – verbunden mit sich selbst und anderen, mit der Natur und mit Kräften, die über das unmittelbar Wahrnehmbare hinausreichen.</p>
+      <p>Aus diesem Verständnis heraus setzt die Energiearbeit dort an, wo Muster entstehen und ihre Spuren hinterlassen: im Körper, im Gewebe, im Nervensystem, in körperlichen Reaktionsmustern und als Abdrücke im Energiefeld.</p>
+      <p class="key">Klären wir das Feld, kann sich auch unser Blick auf die Welt verändern – und damit die Art, wie wir unserem Leben begegnen.</p>
+      <div class="four">
+        <h3>Die vier Winde</h3>
+        <p>Die vier Winde werden im Medizinrad durch Schlange, Jaguar, Kolibri und Adler verkörpert. Sie stehen für vier archetypische Kräfte, die als Fähigkeiten und Ressourcen in uns wirken und uns auf unserem persönlichen Weg der Veränderung begleiten.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== SEITE 2: INNENSEITE =============== -->
+<section class="sheet">
+  <div class="panel p1 kat sky heal">
+    <img class="bg full-sky" src="../flyer/src/hoch-norden.jpg" alt=""><img class="bg top-sky" src="../flyer/src/hoch-norden.jpg" alt="" style="object-position: 50% 39%"><div class="veil veil--top"></div>
+    <div class="safe">
+      <h2 class="serif">Was bedeutet Heilung <em>für mich?</em></h2>
+      <div class="rule rule--light"></div>
+      <div class="flower-wrap"><i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><img class="flower photo" src="src/passionsblume-foto.png" alt="Passionsblume"></div>
+      <p class="journey">Heilung ist eine Reise, <em>keine Intervention.</em></p>
+      <p>Niemand kann diesen Weg für einen anderen Menschen gehen.</p>
+      <p>Aus der schamanischen Haltung heraus sehe ich mich als Wegbegleiterin auf deiner persönlichen Reise. Ich ermutige dich, ehrlich hinzusehen und anzunehmen, was sich zeigt.</p>
+      <p>Was bewusst wird, kann seine Macht über uns verlieren. Darin können Wandlung, innere Kraft und Selbstermächtigung entstehen.</p>
+      <p class="bloom-key">Wie die Passionsblume sich Schicht für Schicht öffnet, geschieht Heilung in ihrem eigenen Rhythmus – von innen heraus.</p>
+      <p class="tempo">Klar. Achtsam. In deinem Tempo.</p>
+      <div class="stance"><p>Ich begleite dich dabei mit offenem Herzen, Präsenz, Feinfühligkeit, großem Respekt vor deinem individuellen Weg und tiefem Vertrauen in dein Potenzial.</p></div>
+    </div>
+  </div>
+
+  <div class="panel p2 kat sky me">
+    <img class="bg full-sky" src="../flyer/src/hoch-osten.jpg" alt=""><img class="bg top-sky" src="../flyer/src/hoch-osten.jpg" alt="" style="object-position: 50% 64%"><div class="veil veil--top"></div>
+    <div class="safe">
+      <h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel p3 kat nature-p meer">
+    <img class="art-top" src="src/mesa-natur.jpg" alt="Katharinas Mesa in der Natur, am Wasser unter einem Baum">
+    <div class="safe">
+      <p class="label">Natur</p>
+      <h2 class="serif">Natur – unsere <em>größte Kraftquelle</em></h2>
+      <div class="rule"></div>
+      <p class="lead serif">In der Verbindung mit der Natur verbindest du dich mit dir selbst.</p>
+      <p>Jede Begleitung findet für dich in einem geschützten Raum statt.</p>
+      <p>Die energetische Arbeit in der Natur, in direkter Verbindung mit Mutter Erde und dem Himmel, erlebe ich als besonders kraftvoll und wertvoll.</p>
+      <p>Die Kräfte der Natur können energetische Prozesse auf besondere Weise unterstützen und stärken.</p>
+      <p>Wenn du dir ein Setting in der Natur wünschst, besprechen wir alle Details persönlich – im Einklang mit den Gegebenheiten der Natur.</p>
+    </div>
+  </div>
+
+  <div class="panel p4 kat sky offer">
+    <img class="bg" src="../flyer/src/hinten.jpg" alt=""><div class="veil"></div>
+    <div class="safe">
+      <h2 class="serif">Zeit und Raum <em>für deinen Weg</em></h2>
+      <div class="rule"></div>
+      <div class="cards">
+        <div class="c"><div><strong>Einzelbegleitung</strong><small>90 Minuten</small></div><div><b>140 €</b></div></div>
+        <div class="c dark"><div><strong>Vertiefende Begleitung</strong><small>3 × 90 Minuten</small></div><div><b>405 €</b><em class="save">Du sparst 15 €</em></div></div>
+        <div class="c"><div><strong>Intensivbegleitung</strong><small>4 × 90 Minuten</small></div><div><b>535 €</b><em class="save">Du sparst 25 €</em></div>
+          <p class="extra"><b>Zusätzlich inklusive:</b> 2 × 30 Minuten Integrationszeit – zum gemeinsamen Nachspüren, Integrieren und Verankern im Alltag.</p></div>
+      </div>
+      <div class="info">
+        <p><b>Auch danach bin ich für dich da.</b> Für kurze Fragen, zum Nachspüren und für Impulse zur Integration und nachhaltigen Verankerung im Alltag kannst du dich auch über WhatsApp bei mir melden – ohne zusätzliche Kosten.</p>
+        <p><b>Sozialtarif</b> · Wenn du dir eine Begleitung wünschst, der reguläre Preis für dich derzeit jedoch nicht möglich ist, sprich mich gerne an. In begrenztem Umfang biete ich Termine zu einem reduzierten Sozialtarif an.</p>
+        <p class="vat">Alle Preise inklusive gesetzlicher Mehrwertsteuer.</p>
+      </div>
+      <div class="next">
+        <p class="q">Bereit für deinen <em>nächsten Schritt?</em></p>
+        <p class="call">30 Minuten kostenloses Erstgespräch</p>
+        <p>Schreib mir gerne ganz unverbindlich. Ich freue mich auf deine Nachricht.</p>
+      </div>
+      <div class="contact">
+        <img src="../flyer/src/qr-website.svg" alt="QR-Code zur Webseite">
+        <p><span class="lbl">Kontakt</span><b>Katharina Wiesensarter</b>WhatsApp / Telefon: +49 1573 4359358<br>E-Mail: energie.medizin@web.de<br>Webseite: www.wegdervierwinde.de<br>Vor Ort: München-Pasing · Termine nach Vereinbarung</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
