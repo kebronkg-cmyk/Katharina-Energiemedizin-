@@ -13,10 +13,12 @@ body{color:#15100C;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet:last-child{page-break-after:auto}
 .top{font:400 9pt Helvetica,Arial,sans-serif;color:#555;text-align:center}
 .stage{margin:4mm auto 0;position:relative;background:#FBF6EC;outline:.25mm solid #888;overflow:hidden}
-.stage .sky{position:absolute;left:0;top:0;object-fit:cover;object-position:50% 64%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.stage .sky{position:absolute;left:0;top:0;object-fit:cover;object-position:50% 64%;opacity:.55;-webkit-mask-image:linear-gradient(#000 35%,transparent 100%);mask-image:linear-gradient(#000 35%,transparent 100%)}
 .stage .fold{position:absolute;top:0;bottom:0;border-left:.3mm dashed #777}
 .flow{position:absolute;column-fill:auto}
-h2{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.15;color:#2A1A10;text-align:center;text-shadow:0 0 1.5mm #FFFAF0,0 0 3mm #FFFAF0,0 0 6mm #FFFAF0}
+h2{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.15;color:#2A1A10;text-align:center;position:relative;text-shadow:0 0 1.5mm #FFFAF0,0 0 3mm #FFFAF0,0 0 6mm #FFFAF0}
+h2::before{content:'';position:absolute;z-index:-1;left:15%;right:15%;top:-30%;bottom:-30%;background:radial-gradient(ellipse at center,rgba(255,250,240,.95) 0,rgba(255,250,240,.7) 45%,rgba(255,250,240,0) 72%)}
+.flow{z-index:1}
 h2 em{font-style:italic;color:#654413}
 h3{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.25;color:#2A1A10;margin-bottom:.8mm} h3 em{color:#654413}
 .rule{width:32mm;height:4.4mm;margin:1mm auto 2mm;background:url("../../../img/ornament.svg") center/contain no-repeat}
@@ -254,7 +256,7 @@ const setN=n=>{st.style.height=H+'mm';st.style.width=(W*n)+'mm';f.style.left=m+'
 setN(4);const FL=f.getBoundingClientRect();let cols={};
 f.querySelectorAll('p,h2,h3,figure,img,.rule').forEach(e=>{for(const r of e.getClientRects()){if(!r.width)continue;const c=Math.floor(((r.left-FL.left)/mm+1)/W);cols[c]=Math.max(cols[c]||0,(r.bottom-FL.top)/mm)}});
 const n=Math.max(...Object.keys(cols).map(Number))+1;const fill=(n-1)+cols[n-1]/(H-2*m+4);if(f1===null)f1=fill;
-setN(n);if(W*n>198)s.classList.add('land');const sk=s.querySelector('.sky');sk.style.width=W+'mm';sk.style.height=((s.querySelector('.rule').getBoundingClientRect().bottom-st.getBoundingClientRect().top)/mm+1)+'mm';
+setN(n);if(W*n>198)s.classList.add('land');const sk=s.querySelector('.sky');sk.style.width=W+'mm';sk.style.height=((s.querySelector('.rule').getBoundingClientRect().bottom-st.getBoundingClientRect().top)/mm+8)+'mm';
 for(let i=1;i<n;i++){const d=document.createElement('div');d.className='fold';d.style.left=(W*i)+'mm';st.appendChild(d)}
 let est=Math.max(8,Math.ceil(8*fill/f1/2-0.05)*2);
 s.querySelector('.need').textContent=(n==1?'Diese Seite passt auf 1 Feld.':'Diese Seite braucht '+n+' Felder (gestrichelte Linie = Falz).')+' Das ganze Leporello hätte ca. '+est+' Seiten'+(est==8?' (wie jetzt).':' statt 8.');

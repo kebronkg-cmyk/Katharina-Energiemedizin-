@@ -32,10 +32,12 @@ body{color:#15100C;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet:last-child{page-break-after:auto}
 .top{font:400 9pt Helvetica,Arial,sans-serif;color:#555;text-align:center}
 .stage{margin:4mm auto 0;position:relative;background:#FBF6EC;outline:.25mm solid #888;overflow:hidden}
-.stage .sky{position:absolute;left:0;top:0;object-fit:cover;object-position:50% 64%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.stage .sky{position:absolute;left:0;top:0;object-fit:cover;object-position:50% 64%;opacity:.55;-webkit-mask-image:linear-gradient(#000 35%,transparent 100%);mask-image:linear-gradient(#000 35%,transparent 100%)}
 .stage .fold{position:absolute;top:0;bottom:0;border-left:.3mm dashed #777}
 .flow{position:absolute;column-fill:auto}
-h2{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.15;color:#2A1A10;text-align:center;text-shadow:0 0 1.5mm #FFFAF0,0 0 3mm #FFFAF0,0 0 6mm #FFFAF0}
+h2{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.15;color:#2A1A10;text-align:center;position:relative;text-shadow:0 0 1.5mm #FFFAF0,0 0 3mm #FFFAF0,0 0 6mm #FFFAF0}
+h2::before{content:'';position:absolute;z-index:-1;left:15%;right:15%;top:-30%;bottom:-30%;background:radial-gradient(ellipse at center,rgba(255,250,240,.95) 0,rgba(255,250,240,.7) 45%,rgba(255,250,240,0) 72%)}
+.flow{z-index:1}
 h2 em{font-style:italic;color:#654413}
 h3{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.25;color:#2A1A10;margin-bottom:.8mm} h3 em{color:#654413}
 .rule{width:32mm;height:4.4mm;margin:1mm auto 2mm;background:url("../../../img/ornament.svg") center/contain no-repeat}
@@ -82,7 +84,7 @@ const sz=b=>{const h2=Math.max(b*1.6,13),h3=b*7/6,k=b*13/12;f.querySelectorAll('
 const fits=()=>{setN(3);const FL=f.getBoundingClientRect();let mx=0;f.querySelectorAll('p,h2,h3,figure,img,.rule,.ki').forEach(e=>{for(const r of e.getClientRects()){if(r.width)mx=Math.max(mx,(r.left-FL.left)/mm)}});return mx<W-1};
 let b=12;sz(b);if(s.id==='v1'){}else{b=12;while(b>6){sz(b);if(fits())break;b=Math.round((b-0.25)*100)/100}}
 const [h2,h3]=sz(b);setN(1);
-const sk=s.querySelector('.sky');sk.style.width=W+'mm';sk.style.height=((s.querySelector('.rule').getBoundingClientRect().bottom-st.getBoundingClientRect().top)/mm+1)+'mm';
+const sk=s.querySelector('.sky');sk.style.width=W+'mm';sk.style.height=((s.querySelector('.rule').getBoundingClientRect().bottom-st.getBoundingClientRect().top)/mm+8)+'mm';
 const P=x=>(Math.round(x*4)/4).toString().replace('.',',');
 s.querySelector('.bp').textContent=P(b);
 s.querySelector('.sz').textContent='Fließtext '+P(b)+' pt · Überschrift Bodoni '+P(h2)+' pt · Zwischenüberschrift '+P(h3)+' pt · Zeilenabstand 132 %';
