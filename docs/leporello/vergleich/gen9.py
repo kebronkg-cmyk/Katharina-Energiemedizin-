@@ -32,12 +32,10 @@ body{color:#15100C;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .sheet:last-child{page-break-after:auto}
 .top{font:400 9pt Helvetica,Arial,sans-serif;color:#555;text-align:center}
 .stage{margin:4mm auto 0;position:relative;background:#FBF6EC;outline:.25mm solid #888;overflow:hidden}
-.stage .sky{position:absolute;left:0;top:0;object-fit:cover;object-position:50% 64%;opacity:.55;-webkit-mask-image:linear-gradient(#000 35%,transparent 100%);mask-image:linear-gradient(#000 35%,transparent 100%)}
+.stage .sky{position:absolute;left:0;top:0;object-fit:cover;object-position:50% 64%;object-position:50% 50%}
 .stage .fold{position:absolute;top:0;bottom:0;border-left:.3mm dashed #777}
 .flow{position:absolute;column-fill:auto}
-h2{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.15;color:#2A1A10;text-align:center;position:relative;text-shadow:0 0 1.5mm #FFFAF0,0 0 3mm #FFFAF0,0 0 6mm #FFFAF0}
-h2::before{content:'';position:absolute;z-index:-1;left:15%;right:15%;top:-30%;bottom:-30%;background:radial-gradient(ellipse at center,rgba(255,250,240,.95) 0,rgba(255,250,240,.7) 45%,rgba(255,250,240,0) 72%)}
-.flow{z-index:1}
+h2{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.15;color:#2A1A10;text-align:center;}
 h2 em{font-style:italic;color:#654413}
 h3{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.25;color:#2A1A10;margin-bottom:.8mm} h3 em{color:#654413}
 .rule{width:32mm;height:4.4mm;margin:1mm auto 2mm;background:url("../../../img/ornament.svg") center/contain no-repeat}
@@ -61,7 +59,7 @@ for k,(id,name,W,H,m,font,por,pocket) in enumerate(V,1):
     s=f'''<section class="sheet{' land' if land else ''}" id="{id}" data-w="{W}" data-h="{H}" data-m="{m}">
 <style>#{id} .flow p{{font-family:"{font}",sans-serif}} #{id} .me-sea{{grid-template-columns:{por}mm 1fr}} #{id} .me-sea img{{width:{por}mm;height:{por}mm}}</style>
 <p class="top">Variante {k} von 8 · alle mit 8 Seiten · Originalgröße · Seite „Über mich“ (die vollste Seite) · Text unverändert</p>
-<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<div class="stage"><img class="sky" src="himmel-kopf.jpg" alt=""><div class="flow">
 {body}
 </div></div>
 <div class="info"><b class="big">{k} · {name} · {cm(W)} × {cm(H)} cm · {font} <span class="bp"></span> pt</b>
