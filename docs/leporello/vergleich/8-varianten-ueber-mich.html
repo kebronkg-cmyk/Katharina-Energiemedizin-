@@ -1,0 +1,262 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>8 Varianten Format und Schrift</title><style>
+@font-face{font-family:"Bodoni Moda";src:url("../../../fonts/bodoni-moda-latin-500-normal.woff2");font-weight:500}
+@font-face{font-family:"Bodoni Moda";src:url("../../../fonts/bodoni-moda-latin-500-italic.woff2");font-weight:500;font-style:italic}
+@font-face{font-family:"Jost";src:url("../../../fonts/jost-latin-400-normal.woff2");font-weight:400}
+@font-face{font-family:"Jost";src:url("../../../fonts/jost-latin-500-normal.woff2");font-weight:500}
+@font-face{font-family:"Nunito Sans";src:url("../../../fonts/nunito-sans-latin-400-normal.woff2");font-weight:400}
+@font-face{font-family:"Nunito Sans";src:url("../../../fonts/nunito-sans-latin-600-normal.woff2");font-weight:600}
+@page{size:A4;margin:0} @page land{size:A4 landscape;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{color:#15100C;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:210mm;height:297mm;position:relative;page-break-after:always;padding:10mm 6mm 0;overflow:hidden}
+.sheet.land{page:land;width:297mm;height:210mm;padding-top:8mm}
+.sheet:last-child{page-break-after:auto}
+.top{font:400 9pt Helvetica,Arial,sans-serif;color:#555;text-align:center}
+.stage{margin:4mm auto 0;position:relative;background:#FBF6EC;outline:.25mm solid #888;overflow:hidden}
+.stage .sky{position:absolute;left:0;top:0;object-fit:cover;object-position:50% 64%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.stage .fold{position:absolute;top:0;bottom:0;border-left:.3mm dashed #777}
+.flow{position:absolute;column-fill:auto}
+h2{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.15;color:#2A1A10;text-align:center;text-shadow:0 0 1.5mm #FFFAF0,0 0 3mm #FFFAF0,0 0 6mm #FFFAF0}
+h2 em{font-style:italic;color:#654413}
+h3{font-family:"Bodoni Moda",serif;font-weight:500;line-height:1.25;color:#2A1A10;margin-bottom:.8mm} h3 em{color:#654413}
+.rule{width:32mm;height:4.4mm;margin:1mm auto 2mm;background:url("../../../img/ornament.svg") center/contain no-repeat}
+p{line-height:1.32} .flow>p+p{margin-top:1.2mm}
+.me-sea{display:grid;align-items:center;gap:3mm;margin:1.4mm 0;break-inside:avoid}
+.me-sea img{display:block;border-radius:50%;object-fit:cover;object-position:50% 24%;border:.3mm solid rgba(169,130,63,.6)}
+.me-key{font-family:"Bodoni Moda",serif;font-weight:500;font-style:italic;line-height:1.32;color:#654413}
+.ki{margin-top:2mm;padding:2mm 3.2mm;border-radius:2.4mm;border:.3mm solid #A9823F;background:#FFFCF5;break-inside:avoid}
+.info{margin:5mm 4mm 0;font:400 9.5pt/1.4 Helvetica,Arial,sans-serif;color:#111;border-top:.4mm solid #111;padding-top:3mm}
+.info b.big{font-size:16pt;display:block;line-height:1.15;margin-bottom:1.5mm}
+.info .grid{display:grid;grid-template-columns:38mm 1fr;column-gap:3mm}
+.info .warn{margin-top:1.5mm;font-weight:700}
+.ruler{position:relative;margin-top:3mm;width:100mm;height:3mm;border-bottom:.3mm solid #000;background:repeating-linear-gradient(90deg,#000 0 .3mm,transparent .3mm 10mm);background-size:100.3mm 1.6mm;background-repeat:no-repeat;background-position:bottom left}
+.ruler span{position:absolute;left:103mm;bottom:-1mm;font:8.5pt Helvetica,Arial,sans-serif;white-space:nowrap}
+</style></head><body><section class="sheet" id="v1" data-w="148" data-h="210" data-m="10">
+<style>#v1 .flow p{font-family:"Jost",sans-serif;font-size:12pt} #v1 h2{font-size:20pt} #v1 h3{font-size:14pt} #v1 .me-key{font-size:13pt} #v1 .me-sea{grid-template-columns:24mm 1fr} #v1 .me-sea img{width:24mm;height:24mm}</style>
+<p class="top">Variante 1 von 8 · Originalgröße · Seite „Über mich“ (die Seite mit dem meisten Text) · Text unverändert</p>
+<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="../src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+</div></div>
+<div class="info"><b class="big">1 · A5 hoch · 14,8 × 21 cm · Jost 12 pt</b>
+<div class="grid">
+<span>Seitenmaß</span><span>148 × 210 mm (14,8 cm breit, 21 cm hoch), gefaltet so groß wie eine Seite</span>
+<span>Schrift</span><span>Fließtext Jost 12 pt · Überschrift Bodoni 20 pt · Zwischenüberschrift 14 pt · Zeilenabstand 132 %</span>
+<span>Passt in</span><span>Handtasche, Rucksack, Auslage</span>
+<span>Platz</span><span class="need"></span>
+<span>Hinweis</span><span>aktuelle Fassung, erfüllt Katharinas Vorgabe (mind. 12 pt)</span>
+</div>
+<div class="ruler"><span>= 10 cm · mit 100 % drucken („Tatsächliche Größe“) und nachmessen</span></div>
+</div>
+</section><section class="sheet" id="v2" data-w="148" data-h="210" data-m="10">
+<style>#v2 .flow p{font-family:"Jost",sans-serif;font-size:11pt} #v2 h2{font-size:19pt} #v2 h3{font-size:13pt} #v2 .me-key{font-size:12pt} #v2 .me-sea{grid-template-columns:24mm 1fr} #v2 .me-sea img{width:24mm;height:24mm}</style>
+<p class="top">Variante 2 von 8 · Originalgröße · Seite „Über mich“ (die Seite mit dem meisten Text) · Text unverändert</p>
+<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="../src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+</div></div>
+<div class="info"><b class="big">2 · A5 hoch · 14,8 × 21 cm · Jost 11 pt</b>
+<div class="grid">
+<span>Seitenmaß</span><span>148 × 210 mm (14,8 cm breit, 21 cm hoch), gefaltet so groß wie eine Seite</span>
+<span>Schrift</span><span>Fließtext Jost 11 pt · Überschrift Bodoni 19 pt · Zwischenüberschrift 13 pt · Zeilenabstand 132 %</span>
+<span>Passt in</span><span>Handtasche, Rucksack, Auslage</span>
+<span>Platz</span><span class="need"></span>
+<span>Hinweis</span><span>1 pt kleiner als Katharinas Vorgabe</span>
+</div>
+<div class="ruler"><span>= 10 cm · mit 100 % drucken („Tatsächliche Größe“) und nachmessen</span></div>
+</div>
+</section><section class="sheet" id="v3" data-w="99" data-h="210" data-m="7">
+<style>#v3 .flow p{font-family:"Jost",sans-serif;font-size:12pt} #v3 h2{font-size:18pt} #v3 h3{font-size:14pt} #v3 .me-key{font-size:13pt} #v3 .me-sea{grid-template-columns:20mm 1fr} #v3 .me-sea img{width:20mm;height:20mm}</style>
+<p class="top">Variante 3 von 8 · Originalgröße · Seite „Über mich“ (die Seite mit dem meisten Text) · Text unverändert</p>
+<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="../src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+</div></div>
+<div class="info"><b class="big">3 · DIN lang · 9,9 × 21 cm · Jost 12 pt</b>
+<div class="grid">
+<span>Seitenmaß</span><span>99 × 210 mm (9,9 cm breit, 21 cm hoch), gefaltet so groß wie eine Seite</span>
+<span>Schrift</span><span>Fließtext Jost 12 pt · Überschrift Bodoni 18 pt · Zwischenüberschrift 14 pt · Zeilenabstand 132 %</span>
+<span>Passt in</span><span>Jacken-/Innentasche, Briefumschlag DL</span>
+<span>Platz</span><span class="need"></span>
+<span>Hinweis</span><span>erfüllt Katharinas Vorgabe (mind. 12 pt)</span>
+</div>
+<div class="ruler"><span>= 10 cm · mit 100 % drucken („Tatsächliche Größe“) und nachmessen</span></div>
+</div>
+</section><section class="sheet" id="v4" data-w="99" data-h="210" data-m="7">
+<style>#v4 .flow p{font-family:"Jost",sans-serif;font-size:11pt} #v4 h2{font-size:17pt} #v4 h3{font-size:13pt} #v4 .me-key{font-size:12pt} #v4 .me-sea{grid-template-columns:20mm 1fr} #v4 .me-sea img{width:20mm;height:20mm}</style>
+<p class="top">Variante 4 von 8 · Originalgröße · Seite „Über mich“ (die Seite mit dem meisten Text) · Text unverändert</p>
+<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="../src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+</div></div>
+<div class="info"><b class="big">4 · DIN lang · 9,9 × 21 cm · Jost 11 pt</b>
+<div class="grid">
+<span>Seitenmaß</span><span>99 × 210 mm (9,9 cm breit, 21 cm hoch), gefaltet so groß wie eine Seite</span>
+<span>Schrift</span><span>Fließtext Jost 11 pt · Überschrift Bodoni 17 pt · Zwischenüberschrift 13 pt · Zeilenabstand 132 %</span>
+<span>Passt in</span><span>Jacken-/Innentasche, Briefumschlag DL</span>
+<span>Platz</span><span class="need"></span>
+<span>Hinweis</span><span>1 pt kleiner als Katharinas Vorgabe</span>
+</div>
+<div class="ruler"><span>= 10 cm · mit 100 % drucken („Tatsächliche Größe“) und nachmessen</span></div>
+</div>
+</section><section class="sheet" id="v5" data-w="99" data-h="210" data-m="7">
+<style>#v5 .flow p{font-family:"Nunito Sans",sans-serif;font-size:10.5pt} #v5 h2{font-size:17pt} #v5 h3{font-size:12.5pt} #v5 .me-key{font-size:11.5pt} #v5 .me-sea{grid-template-columns:20mm 1fr} #v5 .me-sea img{width:20mm;height:20mm}</style>
+<p class="top">Variante 5 von 8 · Originalgröße · Seite „Über mich“ (die Seite mit dem meisten Text) · Text unverändert</p>
+<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="../src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+</div></div>
+<div class="info"><b class="big">5 · DIN lang · 9,9 × 21 cm · Nunito Sans 10,5 pt</b>
+<div class="grid">
+<span>Seitenmaß</span><span>99 × 210 mm (9,9 cm breit, 21 cm hoch), gefaltet so groß wie eine Seite</span>
+<span>Schrift</span><span>Fließtext Nunito Sans 10,5 pt · Überschrift Bodoni 17 pt · Zwischenüberschrift 12,5 pt · Zeilenabstand 132 %</span>
+<span>Passt in</span><span>Jacken-/Innentasche, Briefumschlag DL</span>
+<span>Platz</span><span class="need"></span>
+<span>Hinweis</span><span>andere Schrift: Nunito Sans hat größere Kleinbuchstaben und wirkt bei 10,5 pt etwa so groß wie Jost 11,5 pt, ist aber offiziell kleiner als 12 pt</span>
+</div>
+<div class="ruler"><span>= 10 cm · mit 100 % drucken („Tatsächliche Größe“) und nachmessen</span></div>
+</div>
+</section><section class="sheet" id="v6" data-w="125" data-h="125" data-m="8">
+<style>#v6 .flow p{font-family:"Jost",sans-serif;font-size:11pt} #v6 h2{font-size:17pt} #v6 h3{font-size:13pt} #v6 .me-key{font-size:12pt} #v6 .me-sea{grid-template-columns:20mm 1fr} #v6 .me-sea img{width:20mm;height:20mm}</style>
+<p class="top">Variante 6 von 8 · Originalgröße · Seite „Über mich“ (die Seite mit dem meisten Text) · Text unverändert</p>
+<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="../src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+</div></div>
+<div class="info"><b class="big">6 · Quadrat · 12,5 × 12,5 cm · Jost 11 pt</b>
+<div class="grid">
+<span>Seitenmaß</span><span>125 × 125 mm (12,5 cm breit, 12,5 cm hoch), gefaltet so groß wie eine Seite</span>
+<span>Schrift</span><span>Fließtext Jost 11 pt · Überschrift Bodoni 17 pt · Zwischenüberschrift 13 pt · Zeilenabstand 132 %</span>
+<span>Passt in</span><span>Jackentasche, kleine Handtasche</span>
+<span>Platz</span><span class="need"></span>
+<span>Hinweis</span><span>1 pt kleiner als Katharinas Vorgabe</span>
+</div>
+<div class="ruler"><span>= 10 cm · mit 100 % drucken („Tatsächliche Größe“) und nachmessen</span></div>
+</div>
+</section><section class="sheet" id="v7" data-w="105" data-h="148" data-m="7">
+<style>#v7 .flow p{font-family:"Jost",sans-serif;font-size:11pt} #v7 h2{font-size:16pt} #v7 h3{font-size:12.5pt} #v7 .me-key{font-size:11.5pt} #v7 .me-sea{grid-template-columns:18mm 1fr} #v7 .me-sea img{width:18mm;height:18mm}</style>
+<p class="top">Variante 7 von 8 · Originalgröße · Seite „Über mich“ (die Seite mit dem meisten Text) · Text unverändert</p>
+<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="../src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+</div></div>
+<div class="info"><b class="big">7 · A6 hoch · 10,5 × 14,8 cm · Jost 11 pt</b>
+<div class="grid">
+<span>Seitenmaß</span><span>105 × 148 mm (10,5 cm breit, 14,8 cm hoch), gefaltet so groß wie eine Seite</span>
+<span>Schrift</span><span>Fließtext Jost 11 pt · Überschrift Bodoni 16 pt · Zwischenüberschrift 12,5 pt · Zeilenabstand 132 %</span>
+<span>Passt in</span><span>Hosentasche, Geldbeutel-Fach</span>
+<span>Platz</span><span class="need"></span>
+<span>Hinweis</span><span>1 pt kleiner als Katharinas Vorgabe</span>
+</div>
+<div class="ruler"><span>= 10 cm · mit 100 % drucken („Tatsächliche Größe“) und nachmessen</span></div>
+</div>
+</section><section class="sheet" id="v8" data-w="105" data-h="148" data-m="6.5">
+<style>#v8 .flow p{font-family:"Nunito Sans",sans-serif;font-size:10pt} #v8 h2{font-size:15pt} #v8 h3{font-size:12pt} #v8 .me-key{font-size:11pt} #v8 .me-sea{grid-template-columns:18mm 1fr} #v8 .me-sea img{width:18mm;height:18mm}</style>
+<p class="top">Variante 8 von 8 · Originalgröße · Seite „Über mich“ (die Seite mit dem meisten Text) · Text unverändert</p>
+<div class="stage"><img class="sky" src="../../flyer/src/hoch-osten.jpg" alt=""><div class="flow">
+<h2 class="serif">Über <em>mich</em></h2>
+      <div class="rule"></div>
+      
+      <p>Die jahrzehntelange Begleitung von Kindern und Erwachsenen hat meinen Weg geprägt. Meine Erfahrungen in Pädagogik, Heilpädagogik und Integraler Tanz- und Ausdruckstherapie sowie meine intensive Auseinandersetzung mit der Tiefenpsychologie von C.&nbsp;G.&nbsp;Jung, insbesondere der Schattenarbeit, haben mein Verständnis für den Menschen und seine individuellen Lebensthemen und Wege vertieft.</p>
+      <figure class="me-sea"><img src="../src/portrait-meer.jpg" alt="Katharina im blauen Kleid am Meer"><figcaption class="me-key serif">Immer klarer wurde mir: Wir sind mehr als unsere Geschichte oder eine Diagnose.</figcaption></figure>
+      <p>Der bedeutendste Wendepunkt meines Lebens war die Begegnung mit der schamanischen Energiemedizin in der Tradition der Anden und des Amazonas. In ihr fand ich die Essenz dessen, was mir schon immer am Herzen lag. Sie eröffnete mir einen neuen Zugang zum Menschen, zu den tieferen Ebenen des Bewusstseins und zur Kraft der Bewusstwerdung für nachhaltige Veränderung.</p>
+      <p>Alle Munay-Ki-Riten habe ich in tiefer Dankbarkeit empfangen. Sie sind Teil meines persönlichen Weges und meiner Arbeit im Dienst an den Menschen.</p>
+      <p>Heute bündelt sich all das in meiner Arbeit. Ich verbinde schamanische Energiemedizin mit bewusster Körperwahrnehmung und kreativem Ausdruck. So entsteht ein Raum, in dem innere Wandlung nicht nur verstanden, sondern auch auf allen Ebenen gespürt und erlebt werden kann.</p>
+      <div class="ki">
+        <h3>Kreative <em>Integration</em></h3>
+        <p>Körperwahrnehmung, authentische Bewegung, intuitives Malen, Musik und Klang unterstützen und vertiefen deinen persönlichen Prozess und verankern das Erlebte.</p>
+      </div>
+</div></div>
+<div class="info"><b class="big">8 · A6 hoch · 10,5 × 14,8 cm · Nunito Sans 10 pt</b>
+<div class="grid">
+<span>Seitenmaß</span><span>105 × 148 mm (10,5 cm breit, 14,8 cm hoch), gefaltet so groß wie eine Seite</span>
+<span>Schrift</span><span>Fließtext Nunito Sans 10 pt · Überschrift Bodoni 15 pt · Zwischenüberschrift 12 pt · Zeilenabstand 132 %</span>
+<span>Passt in</span><span>Hosentasche, Geldbeutel-Fach</span>
+<span>Platz</span><span class="need"></span>
+<span>Hinweis</span><span>andere Schrift, 10 pt: deutlich kleiner als Katharinas Vorgabe</span>
+</div>
+<div class="ruler"><span>= 10 cm · mit 100 % drucken („Tatsächliche Größe“) und nachmessen</span></div>
+</div>
+</section><script>
+window.layout=()=>{const mm=96/25.4;const out=[];let f1=null;
+document.querySelectorAll('.sheet').forEach(s=>{const W=+s.dataset.w,H=+s.dataset.h,m=+s.dataset.m;const st=s.querySelector('.stage'),f=s.querySelector('.flow');
+const setN=n=>{st.style.height=H+'mm';st.style.width=(W*n)+'mm';f.style.left=m+'mm';f.style.top=(m-2)+'mm';f.style.height=(H-2*m+4)+'mm';f.style.width=(W*n-2*m)+'mm';f.style.columnWidth=(W-2*m)+'mm';f.style.columnGap=(2*m)+'mm';f.style.columnCount=n;};
+setN(4);const FL=f.getBoundingClientRect();let cols={};
+f.querySelectorAll('p,h2,h3,figure,img,.rule').forEach(e=>{for(const r of e.getClientRects()){if(!r.width)continue;const c=Math.floor(((r.left-FL.left)/mm+1)/W);cols[c]=Math.max(cols[c]||0,(r.bottom-FL.top)/mm)}});
+const n=Math.max(...Object.keys(cols).map(Number))+1;const fill=(n-1)+cols[n-1]/(H-2*m+4);if(f1===null)f1=fill;
+setN(n);if(W*n>198)s.classList.add('land');const sk=s.querySelector('.sky');sk.style.width=W+'mm';sk.style.height=((s.querySelector('.rule').getBoundingClientRect().bottom-st.getBoundingClientRect().top)/mm+1)+'mm';
+for(let i=1;i<n;i++){const d=document.createElement('div');d.className='fold';d.style.left=(W*i)+'mm';st.appendChild(d)}
+let est=Math.max(8,Math.ceil(8*fill/f1/2-0.05)*2);
+s.querySelector('.need').textContent=(n==1?'Diese Seite passt auf 1 Feld.':'Diese Seite braucht '+n+' Felder (gestrichelte Linie = Falz).')+' Das ganze Leporello hätte ca. '+est+' Seiten'+(est==8?' (wie jetzt).':' statt 8.');
+out.push(s.id+': n='+n+' fill='+fill.toFixed(2)+' est='+est)});return out};
+</script></body></html>
