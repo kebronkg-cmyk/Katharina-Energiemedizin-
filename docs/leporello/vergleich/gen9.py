@@ -6,10 +6,10 @@ body=t[i:j]; body=body[:body.rfind('</div>')]; body=body[:body.rfind('</div>')].
 body=body.replace('src="src/','src="../src/')
 # id, title, W, H, margin, font, body, h2, h3, key, portrait, pocket
 V=[
+('v4','DIN lang',99,210,6.5,'Nunito Sans',20,'Jacken-/Innentasche, Briefumschlag DL'),
+('v3','DIN lang',99,210,6.5,'Jost',20,'Jacken-/Innentasche, Briefumschlag DL'),
 ('v1','A5 hoch',148,210,10,'Jost',24,'Handtasche, Rucksack, Auslage'),
 ('v2','Kompakt',125,190,8,'Jost',22,'Handtasche, große Jackentasche'),
-('v3','DIN lang',99,210,6.5,'Jost',20,'Jacken-/Innentasche, Briefumschlag DL'),
-('v4','DIN lang',99,210,6.5,'Nunito Sans',20,'Jacken-/Innentasche, Briefumschlag DL'),
 ('v5','Quadrat',140,140,7,'Jost',20,'Handtasche, Jackentasche'),
 ('v6','Quadrat',140,140,7,'Nunito Sans',20,'Handtasche, Jackentasche'),
 ('v7','A6 hoch',105,148,6,'Jost',16,'Hosentasche, Geldbeutel-Fach'),
@@ -52,17 +52,18 @@ p{line-height:1.32} .flow>p+p{margin-top:1.2mm}
 .ruler span{position:absolute;left:103mm;bottom:-1mm;font:8.5pt Helvetica,Arial,sans-serif;white-space:nowrap}
 '''
 sheets=[]
+RANK={1: 'Favorit 1', 2: 'Favorit 2', 3: 'Favorit 3 (Katharinas Vorgabe)', 4: 'Option', 5: 'nicht empfohlen', 6: 'nicht empfohlen', 7: 'nicht empfohlen', 8: 'nicht empfohlen'}
 for k,(id,name,W,H,m,font,por,pocket) in enumerate(V,1):
     b=h2=h3=key=0;note=''
     land=False
     ok = b>=12
     s=f'''<section class="sheet{' land' if land else ''}" id="{id}" data-w="{W}" data-h="{H}" data-m="{m}">
 <style>#{id} .flow p{{font-family:"{font}",sans-serif}} #{id} .me-sea{{grid-template-columns:{por}mm 1fr}} #{id} .me-sea img{{width:{por}mm;height:{por}mm}}</style>
-<p class="top">Variante {k} von 8 · alle mit 8 Seiten · Originalgröße · Seite „Über mich“ (die vollste Seite) · Text unverändert</p>
+<p class="top">Variante {k} von 8 ({RANK[k]}) · alle mit 8 Seiten · Originalgröße · Seite „Über mich“ (die vollste Seite) · Text unverändert</p>
 <div class="stage"><img class="sky" src="himmel-kopf.jpg" alt=""><div class="flow">
 {body}
 </div></div>
-<div class="info"><b class="big">{k} · {name} · {cm(W)} × {cm(H)} cm · {font} <span class="bp"></span> pt</b>
+<div class="info"><b class="big">{k} · {RANK[k]} · {name} · {cm(W)} × {cm(H)} cm · {font} <span class="bp"></span> pt</b>
 <div class="grid">
 <span>Seitenmaß</span><span>{W} × {H} mm ({cm(W)} cm breit, {cm(H)} cm hoch), gefaltet so groß wie eine Seite</span>
 <span>Schrift</span><span class="sz"></span>
@@ -80,7 +81,7 @@ document.querySelectorAll('.sheet').forEach(s=>{const W=+s.dataset.w,H=+s.datase
 const setN=n=>{st.style.height=H+'mm';st.style.width=(W*n)+'mm';f.style.left=m+'mm';f.style.top=(m-2)+'mm';f.style.height=(H-2*m+4)+'mm';f.style.width=(W*n-2*m)+'mm';f.style.columnWidth=(W-2*m)+'mm';f.style.columnGap=(2*m)+'mm';f.style.columnCount=n;};
 const sz=b=>{const h2=Math.max(b*1.6,13),h3=b*7/6,k=b*13/12;f.querySelectorAll('p').forEach(p=>p.style.fontSize=b+'pt');f.querySelector('h2').style.fontSize=h2+'pt';f.querySelector('h3').style.fontSize=h3+'pt';f.querySelector('.me-key').style.fontSize=k+'pt';return [h2,h3]};
 const fits=()=>{setN(3);const FL=f.getBoundingClientRect();let mx=0;f.querySelectorAll('p,h2,h3,figure,img,.rule,.ki').forEach(e=>{for(const r of e.getClientRects()){if(r.width)mx=Math.max(mx,(r.left-FL.left)/mm)}});return mx<W-1};
-let b=12;sz(b);if(s.id==='v1'){}else{b=12;while(b>6){sz(b);if(fits())break;b=Math.round((b-0.25)*100)/100}}
+let b=12;sz(b);if(false){}else{b=12;while(b>6){sz(b);if(fits())break;b=Math.round((b-0.25)*100)/100}}
 const [h2,h3]=sz(b);setN(1);
 const sk=s.querySelector('.sky');sk.style.width=W+'mm';sk.style.height=((s.querySelector('.rule').getBoundingClientRect().bottom-st.getBoundingClientRect().top)/mm+8)+'mm';
 const P=x=>(Math.round(x*4)/4).toString().replace('.',',');
